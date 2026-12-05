@@ -16,10 +16,12 @@
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 system-ui, "PingFang SC", "Hiragino Sans", sans-serif; font-variant-numeric: tabular-nums; }
 header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
 nav { display: flex; gap: 28px; max-width: 1120px; margin: auto; padding: 0 24px; }
-nav b { padding: 12px 0 10px; }
+nav .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; padding: 12px 0 10px; }
+.mark { width: 20px; height: 20px; fill: var(--link); }
+.pages { display: contents; }
 nav .quiet { margin-left: auto; align-self: center; background: none; border: 0; color: var(--dim); padding: 4px 0; font: inherit; cursor: pointer; }
-nav a { padding: 12px 0 10px; color: var(--dim); text-decoration: none; border-bottom: 2px solid transparent; }
-nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--link); }
+.pages a { padding: 12px 0 10px; color: var(--dim); text-decoration: none; border-bottom: 2px solid transparent; }
+.pages a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--link); }
 main { max-width: 1120px; margin: auto; padding: 20px 24px 80px; overflow-wrap: anywhere; }
 section { margin-bottom: 32px; }
 h2 { font-size: 17px; margin: 0 0 8px; scroll-margin-top: 64px; }
@@ -190,7 +192,7 @@ article hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
 @media (max-width: 720px) {
   nav { justify-content: space-between; gap: 0; padding: 0 16px; }
-  nav b { display: none; }
+  body:not(.out) nav .brand { display: none; }
   main { padding: 16px 16px 72px; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .stop { flex-direction: column; gap: 4px; }
@@ -206,11 +208,63 @@ article hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
   .sums th, .sums td { padding: 8px 6px; }
 }
 
-/* Signing in and setting up the account. Only these and the files beside them are public. */
-.door { max-width: 380px; margin: 48px auto; padding: 0 20px; }
-.door h1 { font-size: 22px; margin: 0 0 20px; }
-.door form { display: grid; gap: 14px; }
-.door label { display: grid; gap: 4px; font-weight: 600; }
+/* Signed out: the front page, signing in and registering. Only these and the files beside them are public. */
+.out .pages, body:not(.out) .doors { display: none; }
+.doors { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.doors > a:not(.button) { color: var(--dim); text-decoration: none; }
+.doors > a:not(.button):hover { color: var(--ink); }
+a.button { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; color: var(--ink); text-decoration: none; background: var(--card); }
+a.button:hover { border-color: var(--dim); }
+a.button.main, .door button.main { background: var(--link); border-color: var(--link); color: var(--card); }
+a.button.main:hover, .door button.main:hover { filter: brightness(1.06); }
+a.button.big { padding: 10px 26px; font-size: 16px; border-radius: 8px; }
+
+.home { max-width: 1120px; margin: auto; padding: 0 24px; }
+.home section { margin: 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; padding: 104px 0 96px; }
+.kicker { color: var(--good); font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom: 20px; }
+.hero h1 { font-size: 48px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 24px; font-weight: 700; }
+.lede { font-size: 18px; line-height: 1.75; color: var(--dim); max-width: 34em; margin-bottom: 36px; }
+.actions { display: flex; gap: 12px; margin-bottom: 14px; }
+.route { list-style: none; margin: 0; padding: 28px; background: var(--sage); border-radius: 16px; display: grid; gap: 4px; }
+.route li { display: flex; gap: 16px; padding: 16px 18px; background: var(--card); border-radius: 10px; position: relative; }
+.route li + li::before { content: ""; position: absolute; left: 33px; top: -5px; height: 6px; border-left: 2px dotted var(--good); }
+.step { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--good); color: var(--good); font: 600 12px/27px system-ui; text-align: center; }
+.route b { font-size: 16px; }
+.route p { color: var(--dim); font-size: 14px; margin: 2px 0 0; }
+
+.also, .rules { padding: 72px 0; border-top: 1px solid var(--line); }
+.home h2 { font-size: 24px; margin: 0 0 32px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cards > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px; }
+.cards b { display: block; font-size: 16px; margin-bottom: 6px; }
+.cards b::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--link); margin-bottom: 16px; }
+.cards p { color: var(--dim); font-size: 14px; margin: 0; }
+.rules ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.rules li { color: var(--dim); font-size: 15px; }
+.rules li b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 6px; }
+.home footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--dim); font-size: 13px; }
+
+.door { max-width: 400px; margin: 72px auto; padding: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.door h1 { font-size: 24px; margin: 0 0 24px; }
+.door form { display: grid; gap: 16px; }
+.door label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 .door label small { font-weight: 400; }
+.door input { background: var(--page); min-height: 40px; padding: 8px 10px; }
+.door button.main { min-height: 42px; margin-top: 4px; font-weight: 600; }
+.door .hint { margin: 16px 0 0; }
+.door form .hint { margin: 0; }
+.switch { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 56px 0; }
+  .hero h1 { font-size: 34px; }
+  .lede { font-size: 16px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .also, .rules { padding: 48px 0; }
+  .door { margin: 32px 16px; padding: 24px; }
+}
+@media (max-width: 480px) { .cards { grid-template-columns: minmax(0, 1fr); } .route { padding: 16px; } }
+
 iframe.report { width: 100%; height: 75vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-top: 8px; }
-.out nav a { display: none; }

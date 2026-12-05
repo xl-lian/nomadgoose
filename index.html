@@ -13,36 +13,77 @@
   <link rel="stylesheet" href="app.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="out">
 <header>
   <nav>
-    <b>NomadGoose</b>
-    <a href="#/">今天</a><a href="#/leads">接单</a><a href="#/money">资金</a><a href="#/compliance">合规</a><a href="#/progress">进度</a><a href="#/library">资料</a>
+    <a class="brand" href="#/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="19" cy="12" r="2.6"/><circle cx="12.5" cy="7.5" r="2.1"/><circle cx="12.5" cy="16.5" r="2.1"/><circle cx="6" cy="3.5" r="1.6"/><circle cx="6" cy="20.5" r="1.6"/></svg>NomadGoose</a>
+    <span class="pages"><a href="#/">今天</a><a href="#/leads">接单</a><a href="#/money">资金</a><a href="#/compliance">合规</a><a href="#/progress">进度</a><a href="#/library">资料</a></span>
+    <span class="doors"><a href="#/login">登录</a><a class="button main" href="#/join">注册</a></span>
     <button id="sign-out" class="quiet" hidden>退出</button>
   </nav>
 </header>
-<main></main>
+<main hidden></main>
+
+<div id="home" class="home" hidden>
+  <section class="hero">
+    <div>
+      <p class="kicker">远程接单 · 数字游民</p>
+      <h1>带着 AI 手艺，<br>去任何地方工作。</h1>
+      <p class="lede">NomadGoose 帮你找到真实的远程机会，带你一步步上手，陪你把单子谈下来。钱、合规和进度，也在同一个地方管好。</p>
+      <p class="actions"><a class="button main big" href="#/join">注册</a><a class="button big" href="#/login">登录</a></p>
+      <p class="hint">现在只开放邀请注册。</p>
+    </div>
+    <ol class="route" aria-label="NomadGoose 做的三件事">
+      <li><span class="step">01</span><div><b>找机会</b><p>按你的技能和可用时间，筛出值得做的远程单子，说清楚为什么值得、风险在哪。</p></div></li>
+      <li><span class="step">02</span><div><b>上手</b><p>把一个机会拆成今天就能开始的下一步，要准备的材料一并列好。</p></div></li>
+      <li><span class="step">03</span><div><b>谈下来</b><p>提案、回复、报价都帮你起草；每一条发出去之前，都由你确认。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="also">
+    <h2>一年的路，一张图上</h2>
+    <div class="cards">
+      <div><b>资金</b><p>收入、开支和能撑多久，按月算清楚。</p></div>
+      <div><b>合规</b><p>副业规则、签证和税务要满足的条件，一条条核对。</p></div>
+      <div><b>进度</b><p>每个阶段要交什么、做到多少，到了才往下走。</p></div>
+      <div><b>资料</b><p>计划、提案和调研都放在一起，随时翻。</p></div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>几条规矩</h2>
+    <ul>
+      <li><b>不编数据。</b>市场、客户和收入只写查得到的，不知道就写不知道。</li>
+      <li><b>发出去之前先问你。</b>发消息、发布、签约、付款，每一次都要你点头。</li>
+      <li><b>数据是你的。</b>登录后才看得到，公开的只有这一页。</li>
+    </ul>
+  </section>
+
+  <footer><span>NomadGoose</span><span>邀请制测试中</span></footer>
+</div>
 
 <section id="sign-in" class="door" hidden>
-  <h1>登录 NomadGoose</h1>
+  <h1>登录</h1>
   <form>
     <label>用户名<input name="name" autocomplete="username" required></label>
     <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
-    <button>登录</button>
+    <button class="main">登录</button>
   </form>
   <p class="hint">登录只在这个标签页有效，12 小时不用要重新登录。</p>
+  <p class="switch">还没有账号？<a href="#/join">注册</a></p>
 </section>
 
 <section id="setup" class="door" hidden>
-  <h1>设置账号</h1>
+  <h1>注册</h1>
   <form id="setup-one">
-    <p>设置码由 Claude 在服务器上生成，30 分钟内有效。</p>
-    <label>设置码<input name="setup" autocomplete="off" required></label>
+    <p class="hint">现在只开放邀请注册。邀请码 30 分钟内有效，只能用一次。</p>
+    <label>邀请码<input name="setup" autocomplete="off" required></label>
     <label>用户名<input name="name" autocomplete="username" required></label>
-    <label>密码<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>至少 12 个字符，不要和别的网站用同一个。只有你知道它，忘了只能重设账号。</small></label>
+    <label>密码<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>至少 12 个字符，不要和别的网站用同一个。忘了只能重设账号。</small></label>
     <label>再输一次密码<input name="again" type="password" autocomplete="new-password" required></label>
-    <button>完成</button>
+    <button class="main">注册</button>
   </form>
+  <p class="switch">已经有账号？<a href="#/login">登录</a></p>
 </section>
 
 <dialog></dialog>

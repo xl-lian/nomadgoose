@@ -20,17 +20,20 @@ async function open(path, body) {  // for the doors: no token yet
   return reply.json();
 }
 
+// Signed out, #/ is the front page, #/login signs in and #/join registers. Any other page asks to sign in first and opens after.
+const OUTSIDE = {"/": "home", "/login": "sign-in", "/join": "setup"};
+
 function signedIn(newToken) {
   token = newToken;
   sessionStorage.setItem("token", token);
-  for (const door of document.querySelectorAll(".door")) door.hidden = true;
+  for (const id of Object.values(OUTSIDE)) document.getElementById(id).hidden = true;
   document.getElementById("sign-out").hidden = false;
   main.hidden = false;
   document.body.classList.remove("out");
   render();
 }
 
-async function signedOut() {
+function signedOut() {
   token = "";
   sessionStorage.removeItem("token");
   main.hidden = true;
@@ -38,9 +41,10 @@ async function signedOut() {
   document.body.classList.add("out");
   if (dialog.open) dialog.close();
   document.getElementById("sign-out").hidden = true;
-  const state = await fetch(API + "/auth/state").then(reply => reply.json(), () => null);
-  if (!state) return say(OFFLINE, 0, true);
-  document.getElementById(state.account ? "sign-in" : "setup").hidden = false;
+  const shows = OUTSIDE[where().path] || "sign-in";
+  for (const id of Object.values(OUTSIDE)) document.getElementById(id).hidden = id !== shows;
+  document.title = {"sign-in": "登录 · NomadGoose", setup: "注册 · NomadGoose"}[shows] || "NomadGoose";
+  scrollTo(0, 0);
 }
 
 document.getElementById("sign-out").addEventListener("click", async () => {
@@ -80,6 +84,7 @@ const where = () => {
 
 async function render() {
   if (!token) return signedOut();
+  if (where().path === "/login" || where().path === "/join") history.replaceState(null, "", "#/");
   const {path, part} = where();
   let reply;
   try {
@@ -92,7 +97,7 @@ async function render() {
   document.title = page.title || "NomadGoose";
   main.replaceChildren(...page.querySelector("main").childNodes);
   fit(main);
-  for (const link of document.querySelectorAll("nav a")) {
+  for (const link of document.querySelectorAll("nav .pages a")) {
     const to = link.getAttribute("href").slice(1);
     const here = path === to || (to !== "/" && path.startsWith(to + "/")) || (to === "/library" && path.startsWith("/files/"));
     link.toggleAttribute("aria-current", here);
