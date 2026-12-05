@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only these files are public. Everything shown after signing in comes from the server, for this tab only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://mcp-nomadgoose-b7in7.sprites.app; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="api" content="https://mcp-nomadgoose-b7in7.sprites.app">
+  <title>NomadGoose</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <nav>
+    <b>NomadGoose</b>
+    <a href="#/">今天</a><a href="#/leads">接单</a><a href="#/money">资金</a><a href="#/compliance">合规</a><a href="#/progress">进度</a><a href="#/library">资料</a>
+    <button id="sign-out" class="quiet" hidden>退出</button>
+  </nav>
+</header>
+<main></main>
+
+<section id="sign-in" class="door" hidden>
+  <h1>登录 NomadGoose</h1>
+  <form>
+    <label>用户名<input name="name" autocomplete="username" required></label>
+    <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+    <label>验证码<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*\d{6}\s*" title="手机验证器里的 6 位数字" required></label>
+    <button>登录</button>
+  </form>
+  <p class="hint">登录只在这个标签页有效，12 小时不用要重新登录。</p>
+</section>
+
+<section id="setup" class="door" hidden>
+  <h1>设置账号</h1>
+  <form id="setup-one">
+    <p>第一步。设置码由 Claude 在服务器上生成，30 分钟内有效。</p>
+    <label>设置码<input name="setup" autocomplete="off" required></label>
+    <label>用户名<input name="name" autocomplete="username" required></label>
+    <label>密码<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>至少 12 个字符。只有你知道它，忘了只能重设账号。</small></label>
+    <label>再输一次密码<input name="again" type="password" autocomplete="new-password" required></label>
+    <button>下一步</button>
+  </form>
+  <form id="setup-two" hidden>
+    <p>第二步。用手机上的验证器（Google Authenticator、1Password、Authy 等）扫描下面的码，或手动输入密钥。</p>
+    <img id="setup-picture" alt="验证器二维码" width="245" height="245">
+    <p><small>密钥：<code id="setup-secret"></code></small></p>
+    <label>验证器里的 6 位数字<input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+    <button>完成</button>
+  </form>
+</section>
+
+<dialog></dialog>
+<div id="said" role="status" hidden></div>
+</body>
+</html>
