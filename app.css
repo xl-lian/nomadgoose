@@ -212,7 +212,5 @@ article hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .door form { display: grid; gap: 14px; }
 .door label { display: grid; gap: 4px; font-weight: 600; }
 .door label small { font-weight: 400; }
-.door img { background: #fff; border-radius: 8px; justify-self: start; }
-.door code { overflow-wrap: anywhere; }
 iframe.report { width: 100%; height: 75vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-top: 8px; }
 .out nav a { display: none; }

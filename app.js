@@ -58,14 +58,8 @@ for (const form of document.querySelectorAll(".door form")) {
     try {
       if (form.id === "setup-one") {
         if (values.password !== values.again) throw Error("两次输入的密码不一样。");
-        const made = await open("/auth/setup", {setup: values.setup, name: values.name, password: values.password});
-        document.getElementById("setup-picture").src = made.picture;
-        document.getElementById("setup-secret").textContent = made.secret;
-        form.hidden = true;
-        document.getElementById("setup-two").hidden = false;
-      } else if (form.id === "setup-two") {
-        const setup = document.getElementById("setup-one").elements.setup.value;
-        signedIn((await open("/auth/finish", {setup, code: values.code})).token);
+        signedIn((await open("/auth/setup", {setup: values.setup, name: values.name, password: values.password})).token);
+        form.reset();
       } else {
         signedIn((await open("/auth/login", values)).token);
         form.reset();
