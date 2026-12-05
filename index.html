@@ -11,7 +11,7 @@
   <title>NomadGoose</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="app.css?v=6d3560e6">
-  <script src="app.js?v=872d6b46" defer></script>
+  <script src="app.js?v=d2ef9d9b" defer></script>
 </head>
 <body class="out">
 <header>
@@ -54,7 +54,7 @@
     <ul>
       <li><b>不编数据。</b>市场、客户和收入只写查得到的，不知道就写不知道。</li>
       <li><b>发出去之前先问你。</b>发消息、发布、签约、付款，每一次都要你点头。</li>
-      <li><b>数据是你的。</b>登录后才看得到，公开的只有这一页。</li>
+      <li><b>数据是你的。</b>每个账号的数据分开放，只有自己登录后看得到。AI 用你自己的 OpenAI 密钥。</li>
     </ul>
   </section>
 
@@ -68,20 +68,33 @@
     <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
     <button class="main">登录</button>
   </form>
-  <p class="hint">登录只在这个标签页有效，12 小时不用要重新登录。</p>
+  <p class="hint">登录只在这个标签页有效，12 小时不用要重新登录。<a href="#/reset">忘了密码？</a></p>
   <p class="switch">还没有账号？<a href="#/join">注册</a></p>
 </section>
 
 <section id="setup" class="door" hidden>
   <h1>注册</h1>
-  <p id="closed" class="hint" hidden>现在还不开放注册。</p>
   <form id="setup-one">
     <label>用户名<input name="name" autocomplete="username" required></label>
     <label>密码<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>至少 12 个字符，不要和别的网站用同一个。忘了只能重设账号。</small></label>
     <label>再输一次密码<input name="again" type="password" autocomplete="new-password" required></label>
     <button class="main">注册</button>
   </form>
+  <p class="hint">每个账号的数据是分开的，别人看不到你的，你也看不到别人的。</p>
   <p class="switch">已经有账号？<a href="#/login">登录</a></p>
+</section>
+
+<section id="reset" class="door" hidden>
+  <h1>重设密码</h1>
+  <form id="reset-one">
+    <p class="hint">先找管理员要一个重设码，30 分钟内有效，只能用一次。</p>
+    <label>用户名<input name="name" autocomplete="username" required></label>
+    <label>重设码<input name="code" autocomplete="off" required></label>
+    <label>新密码<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>至少 12 个字符。</small></label>
+    <label>再输一次新密码<input name="again" type="password" autocomplete="new-password" required></label>
+    <button class="main">设好并登录</button>
+  </form>
+  <p class="switch">想起来了？<a href="#/login">登录</a></p>
 </section>
 
 <dialog></dialog>

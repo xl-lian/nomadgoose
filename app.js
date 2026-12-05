@@ -21,7 +21,7 @@ async function open(path, body) {  // for the doors: no token yet
 }
 
 // Signed out, #/ is the front page, #/login signs in and #/join registers. Any other page asks to sign in first and opens after.
-const OUTSIDE = {"/": "home", "/login": "sign-in", "/join": "setup"};
+const OUTSIDE = {"/": "home", "/login": "sign-in", "/join": "setup", "/reset": "reset"};
 
 function signedIn(newToken) {
   token = newToken;
@@ -43,15 +43,8 @@ function signedOut() {
   document.getElementById("sign-out").hidden = true;
   const shows = OUTSIDE[where().path] || "sign-in";
   for (const id of Object.values(OUTSIDE)) document.getElementById(id).hidden = id !== shows;
-  document.title = {"sign-in": "登录 · NomadGoose", setup: "注册 · NomadGoose"}[shows] || "NomadGoose";
+  document.title = {"sign-in": "登录 · NomadGoose", setup: "注册 · NomadGoose", reset: "重设密码 · NomadGoose"}[shows] || "NomadGoose";
   scrollTo(0, 0);
-  if (shows === "setup") closed();
-}
-
-async function closed() {  // there is one account for now: once it exists, registering is closed
-  const state = await fetch(API + "/auth/state").then(reply => reply.json(), () => null);
-  document.getElementById("closed").hidden = !state?.account;
-  document.getElementById("setup-one").hidden = !!state?.account;
 }
 
 document.getElementById("sign-out").addEventListener("click", async () => {
@@ -67,9 +60,10 @@ for (const form of document.querySelectorAll(".door form")) {
     const button = form.querySelector("button");
     button.disabled = true;
     try {
-      if (form.id === "setup-one") {
+      if (form.id === "setup-one" || form.id === "reset-one") {
         if (values.password !== values.again) throw Error("两次输入的密码不一样。");
-        signedIn((await open("/auth/setup", {name: values.name, password: values.password})).token);
+        delete values.again;
+        signedIn((await open(form.id === "setup-one" ? "/auth/join" : "/auth/reset", values)).token);
         form.reset();
       } else {
         signedIn((await open("/auth/login", values)).token);
@@ -91,7 +85,7 @@ const where = () => {
 
 async function render() {
   if (!token) return signedOut();
-  if (where().path === "/login" || where().path === "/join") history.replaceState(null, "", "#/");
+  if (where().path in OUTSIDE && where().path !== "/") history.replaceState(null, "", "#/");
   const {path, part} = where();
   let reply;
   try {
