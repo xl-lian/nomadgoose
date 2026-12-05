@@ -45,6 +45,13 @@ function signedOut() {
   for (const id of Object.values(OUTSIDE)) document.getElementById(id).hidden = id !== shows;
   document.title = {"sign-in": "登录 · NomadGoose", setup: "注册 · NomadGoose"}[shows] || "NomadGoose";
   scrollTo(0, 0);
+  if (shows === "setup") closed();
+}
+
+async function closed() {  // there is one account for now: once it exists, registering is closed
+  const state = await fetch(API + "/auth/state").then(reply => reply.json(), () => null);
+  document.getElementById("closed").hidden = !state?.account;
+  document.getElementById("setup-one").hidden = !!state?.account;
 }
 
 document.getElementById("sign-out").addEventListener("click", async () => {
@@ -62,7 +69,7 @@ for (const form of document.querySelectorAll(".door form")) {
     try {
       if (form.id === "setup-one") {
         if (values.password !== values.again) throw Error("两次输入的密码不一样。");
-        signedIn((await open("/auth/setup", {setup: values.setup, name: values.name, password: values.password})).token);
+        signedIn((await open("/auth/setup", {name: values.name, password: values.password})).token);
         form.reset();
       } else {
         signedIn((await open("/auth/login", values)).token);
