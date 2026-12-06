@@ -116,6 +116,22 @@ button.main, .quick button { background: var(--link); border-color: var(--link);
 .log { list-style: none; margin: 0; padding: 0; color: var(--dim); }
 .log li { white-space: pre-line; }
 .figures { display: flex; gap: 20px; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* How far a lead has come: five steps on its page, five pips in lists */
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 4px 0 24px; padding: 0; }
+.steps li { border-top: 3px solid var(--line); padding-top: 6px; font-size: 14px; line-height: 1.4; } .lead-page .steps li { margin: 0; }
+.steps a { color: var(--dim); text-decoration: none; }
+.steps small { display: block; font-size: 12px; min-height: 1.4em; }
+.steps .done { border-color: var(--good); } .steps .done a { color: var(--ink); }
+.steps .done a::before { content: "✓ "; color: var(--good); }
+.steps .next { border-color: var(--link); } .steps .next a { color: var(--link); font-weight: 600; } .steps .next small { color: var(--link); }
+.pips { display: inline-flex; gap: 2px; vertical-align: 2px; }
+.pips i { width: 9px; height: 4px; border-radius: 2px; background: var(--line); }
+.pips i.on { background: var(--good); }
+.rows small > .pips + span::before { content: " "; }
+.verdict-word.do { color: var(--good); } .verdict-word.try { color: var(--soon); } .verdict-word.skip { color: var(--bad); }
+.fetch { margin: 4px 0 12px; flex-wrap: wrap; }
 
 dialog { width: min(640px, calc(100vw - 24px)); max-height: 90vh; border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--ink); padding: 20px; }
 dialog::backdrop { background: #0006; }
@@ -134,8 +150,8 @@ dialog .fields { grid-template-columns: 1fr 1fr; }
 .lead-page h1 { font-size: 24px; line-height: 1.35; margin: 0 0 12px; }
 .lead-page h2 { font-size: 20px; margin-bottom: 16px; }
 .lead-page h3 { margin: 28px 0 8px; }
-.lead-page :is(ul, ol):not(.talk) { margin: 0; padding-left: 20px; }
-.lead-page li { margin-bottom: 8px; }
+.lead-page :is(ul, ol):not(.talk, .steps, .rows) { margin: 0; padding-left: 20px; }
+.lead-page li { margin-bottom: 8px; } .lead-page .rows > li { margin: 0; }
 .lead-page li > small { display: block; }
 .lead-page li::marker { color: var(--dim); }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 20px; margin: 12px 0 20px; }
@@ -191,7 +207,8 @@ article blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid 
 article hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
 @media (max-width: 720px) {
-  nav { justify-content: space-between; gap: 0; padding: 0 16px; }
+  nav { gap: 18px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  nav > *, .pages a { flex: none; }
   body:not(.out) nav .brand { display: none; }
   main { padding: 16px 16px 72px; }
   .two { grid-template-columns: minmax(0, 1fr); }

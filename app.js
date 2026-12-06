@@ -402,4 +402,5 @@ document.addEventListener("click", event => {
   else navigator.clipboard.writeText(text).then(() => say("已复制"), () => say("没有复制成功。选中文字，自己复制。", 0, true));
 });
 
-render();
+// A tab that was reloaded still has its token: show the pages, not the front page. A token that has run out leads to signing in.
+if (token) signedIn(token); else signedOut();
